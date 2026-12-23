@@ -25,7 +25,7 @@ const facts = [
 ---
 <BaseLayout
   title={title}
-  description={`${title}${year ? ` (${year})` : ''}${medium ? `, ${medium.toLowerCase()}` : ''}, by Greg Hansell.`}
+  description={`${title}${year ? ` (${year})` : ''}, ${medium ? `${medium.toLowerCase()}, ` : ''}a painting by Australian artist Greg Hansell, who works in handmade earth pastels and oil in the Hawkesbury, New South Wales.`}
   image={image?.src}
   schema={{
     '@type': 'VisualArtwork',
