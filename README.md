@@ -19,6 +19,10 @@ browser on github.com.
    turned on, click it and choose **Re-run all jobs**.
 4. When it shows a green tick, the site is live at the address above.
 
+If GitHub emails you that a run called **"pages build and deployment"** failed, the Source
+setting has gone back to "Deploy from a branch". Set it to **GitHub Actions** again. Only
+"Deploy to GitHub Pages" should run when you save a change.
+
 ---
 
 ## Editing in the browser
