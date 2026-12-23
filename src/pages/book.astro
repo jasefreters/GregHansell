@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Artwork from '../components/Artwork.astro';
+import { url } from '../utils';
 import bookCover from '../assets/book-cover.jpg';
 ---
 <BaseLayout
@@ -8,6 +9,17 @@ import bookCover from '../assets/book-cover.jpg';
   description="Greg Hansell: Purity of Australian Light, a 192-page monograph by Lou Klepac published by The Beagle Press in 2024."
   image={bookCover.src}
   type="article"
+  schema={{
+    '@type': 'Book',
+    name: 'Greg Hansell: Purity of Australian Light',
+    author: { '@type': 'Person', name: 'Lou Klepac' },
+    publisher: { '@type': 'Organization', name: 'The Beagle Press' },
+    datePublished: '2024',
+    isbn: '9780947349707',
+    numberOfPages: 192,
+    about: { '@id': `${new URL(url('/'), Astro.site).href}#artist` },
+    image: new URL(bookCover.src, Astro.site).href,
+  }}
 >
   <div class="container section book">
     <div class="book__cover">

@@ -13,13 +13,23 @@ interface Props {
   /** Absolute or site-relative URL of the social-share image. */
   image?: string;
   type?: 'website' | 'article';
+  /** Extra schema.org facts for search engines (a painting, the book). Never shown on the page. */
+  schema?: Record<string, unknown>;
 }
 
-const { title, description = SITE.description, image, type = 'website' } = Astro.props;
+const { title, description = SITE.description, image, type = 'website', schema } = Astro.props;
 
 const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | ${SITE.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image ?? url('/og-default.png'), Astro.site);
+
+// Tells search engines who the site is about. Only facts already on the site belong here.
+const home = new URL(url('/'), Astro.site).href;
+const artist = { '@type': 'Person', '@id': `${home}#artist`, name: SITE.name, url: home, jobTitle: 'Painter', nationality: 'Australian', description: SITE.description, sameAs: [SITE.gallery.url, ...SITE.socials.map((s) => s.url)].filter(Boolean) };
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [artist, { '@type': 'WebSite', '@id': `${home}#site`, name: SITE.name, url: home, inLanguage: 'en-AU', about: { '@id': artist['@id'] } }, ...(schema ? [{ url: canonical.href, ...schema }] : [])],
+}).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang="en-AU">
@@ -47,6 +57,7 @@ const ogImage = new URL(image ?? url('/og-default.png'), Astro.site);
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" is:inline set:html={jsonLd} />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

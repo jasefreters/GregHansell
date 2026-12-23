@@ -27,6 +27,16 @@ const facts = [
   title={title}
   description={`${title}${year ? ` (${year})` : ''}${medium ? `, ${medium.toLowerCase()}` : ''}, by Greg Hansell.`}
   image={image?.src}
+  schema={{
+    '@type': 'VisualArtwork',
+    name: title,
+    artform: 'Painting',
+    creator: { '@id': `${new URL(url('/'), Astro.site).href}#artist` },
+    ...(year && { dateCreated: String(year) }),
+    ...(medium && { artMedium: medium }),
+    ...(dimensions && { size: dimensions }),
+    ...(image && { image: new URL(image.src, Astro.site).href }),
+  }}
 >
   <article class="container section work" class:list={{ 'work--text': !image }}>
     {image && (

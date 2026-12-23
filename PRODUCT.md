@@ -35,8 +35,9 @@ Decades of pastel work centred on weathered man-made surfaces (corrugated iron, 
 
 ## Evidence on Hand
 - Monograph: *Greg Hansell: Purity of Australian Light*, Lou Klepac, The Beagle Press, 2024, ISBN 978-0-947349-70-7.
-- Public-source facts are drafted in `src/pages/about.astro` and `src/content/exhibitions/`, and are marked "To check" until confirmed against the book.
-- **Absent:** no artwork photos, no portrait, no artist statement, no testimonials or press quotes, no sale prices. Do not fabricate any of these. Use placeholders.
+- Public-source facts are drafted in `src/pages/about.astro` and `src/content/exhibitions/`, and should be confirmed against the book.
+- Eight artwork photos, courtesy of Purple Noon Gallery (credited on each work's page).
+- **Absent:** no portrait, no artist statement, no testimonials or press quotes, no sale prices. Do not fabricate any of these. Use placeholders.
 
 ## Product Principles
 1. The paintings come first. Everything else is there to support looking at the work.
