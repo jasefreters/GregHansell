@@ -6,7 +6,7 @@ venue: Gallery name, Town
 year: 2025             # or give exact dates instead:
 # date: 2025-03-14     # opening date (YYYY-MM-DD)
 # endDate: 2025-04-20  # closing date (YYYY-MM-DD)
-# link: https://...    # optional link to more information
+# annual: true         # for something held every year (leave out year and dates)
 ---
 
 Optional short description.

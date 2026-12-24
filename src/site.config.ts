@@ -1,6 +1,6 @@
 /**
  * Site-wide settings. Edit this file to change the site name, tagline,
- * contact email, gallery and social links.
+ * contact email and social links.
  */
 export const SITE = {
   name: 'Greg Hansell',
@@ -11,13 +11,6 @@ export const SITE = {
 
   /** Greg's public contact email, e.g. 'studio@example.com'. Leave '' to hide it. */
   email: '',
-
-  /** Gallery that currently shows and sells Greg's work. Leave url '' to hide it. */
-  gallery: {
-    name: 'Purple Noon Gallery',
-    place: 'Freemans Reach, NSW',
-    url: 'https://purplenoongallery.com.au/artists/greg-hansell/',
-  },
 
   /** Social links. Leave `url` as '' to hide a link. */
   socials: [

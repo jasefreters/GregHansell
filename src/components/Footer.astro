@@ -10,7 +10,6 @@ const year = new Date().getFullYear();
     <p>&copy; {year} {SITE.name}. All artworks &copy; the artist.</p>
     <div class="site-footer__links">
       {SITE.email && <a href={`mailto:${SITE.email}`}>{SITE.email}</a>}
-      {SITE.gallery.url && <a href={SITE.gallery.url}>Works available at {SITE.gallery.name}</a>}
       <a href={url('/contact/')}>Contact</a>
       <SocialLinks />
     </div>

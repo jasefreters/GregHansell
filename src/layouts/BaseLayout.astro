@@ -25,7 +25,7 @@ const ogImage = new URL(image ?? url('/og-default.png'), Astro.site);
 
 // Tells search engines who the site is about. Only facts already on the site belong here.
 const home = new URL(url('/'), Astro.site).href;
-const artist = { '@type': 'Person', '@id': `${home}#artist`, name: SITE.name, url: home, jobTitle: 'Painter', nationality: 'Australian', description: SITE.description, sameAs: [SITE.gallery.url, ...SITE.socials.map((s) => s.url)].filter(Boolean) };
+const artist = { '@type': 'Person', '@id': `${home}#artist`, name: SITE.name, url: home, jobTitle: 'Painter', nationality: 'Australian', description: SITE.description, sameAs: SITE.socials.map((s) => s.url).filter(Boolean) };
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org',
   '@graph': [artist, { '@type': 'WebSite', '@id': `${home}#site`, name: SITE.name, url: home, inLanguage: 'en-AU', about: { '@id': artist['@id'] } }, ...(schema ? [{ url: canonical.href, ...schema }] : [])],

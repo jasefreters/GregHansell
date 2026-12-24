@@ -19,8 +19,8 @@ function dates(date?: Date, endDate?: Date) {
 ---
 <ol class="timeline">
   {rendered.map(({ item, Content }) => {
-    const { title, venue, year, date, endDate, link } = item.data;
-    const shownYear = date?.getUTCFullYear() ?? year;
+    const { title, venue, year, date, endDate, link, annual } = item.data;
+    const shownYear = annual ? 'Every year' : date?.getUTCFullYear() ?? year;
     const details = [venue, dates(date, endDate)].filter(Boolean).join(' · ');
     return (
       <li class="timeline__item">

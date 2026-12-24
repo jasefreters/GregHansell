@@ -8,9 +8,8 @@ dimensions: 56 x 76 cm
 # Upload the photo into this same folder, then point to it:
 image: ./title-of-the-work.jpg
 imageAlt: Describe what the picture shows, for people using screen readers
-# Optional: who supplied the photo, and a link
-credit: Purple Noon Gallery
-creditUrl: https://purplenoongallery.com.au/artists/greg-hansell/
+# Optional: who took the photo, if it wasn't Greg
+# credit: Photographer's name
 featured: false      # true = also show on the home page
 order: 100           # lower numbers appear first on the Works page
 ---

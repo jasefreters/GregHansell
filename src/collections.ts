@@ -12,8 +12,8 @@ type Exhibition = Awaited<ReturnType<typeof getCollection<'exhibitions'>>>[numbe
 const when = (e: Exhibition) =>
   e.data.date?.getTime() ?? (e.data.year ? Date.UTC(e.data.year, 0, 1) : -Infinity);
 
-/** Exhibitions, prizes, awards and events, newest first. */
+/** Exhibitions, prizes, awards and events: yearly ones first, then newest first. */
 export async function getExhibitions() {
   const items = await getCollection('exhibitions');
-  return items.sort((a, b) => when(b) - when(a) || a.data.title.localeCompare(b.data.title));
+  return items.sort((a, b) => Number(b.data.annual) - Number(a.data.annual) || when(b) - when(a) || a.data.title.localeCompare(b.data.title));
 }

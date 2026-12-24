@@ -1,10 +1,6 @@
 ---
-import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Artwork from '../components/Artwork.astro';
 import { url } from '../utils';
-
-const pictured = await getEntry('works', 'college-farm-1-richmond-lowlands');
 ---
 <BaseLayout
   title="About"
@@ -73,23 +69,9 @@ const pictured = await getEntry('works', 'college-farm-1-richmond-lowlands');
       </p>
     </article>
 
-    {pictured?.data.image && (
-      <figure class="about__art">
-        <Artwork image={pictured.data.image} alt={pictured.data.imageAlt ?? pictured.data.title}
-          sizes="(min-width: 64rem) 30vw, 100vw" />
-        <figcaption class="meta"><a href={url(`/works/${pictured.id}/`)}><cite>{pictured.data.title}</cite></a>, {pictured.data.medium?.toLowerCase()}</figcaption>
-      </figure>
-    )}
   </div>
 </BaseLayout>
 
 <style>
-  .about { display: grid; gap: var(--space-6); align-items: start; }
-  @media (min-width: 64rem) {
-    .about { grid-template-columns: minmax(0, 38rem) minmax(0, 1fr); }
-    .about__art { position: sticky; top: var(--space-5); }
-  }
-  .about__art { margin: 0; }
-  .about__art figcaption { margin-top: var(--space-3); }
   .prose h2 { font-size: 1.75rem; }
 </style>

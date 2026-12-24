@@ -41,9 +41,9 @@ settings block at the top of a Markdown file (a missing `:` or quote). Fix it th
 
 | What | File |
 | --- | --- |
-| Site name, tagline, **email**, **gallery**, **Instagram/Facebook links** | `src/site.config.ts` |
+| Site name, tagline, **email**, **Instagram/Facebook links** | `src/site.config.ts` |
 | Menu (order and names of pages) | `NAV` in `src/site.config.ts` |
-| Home page (and which painting is shown large: `HERO_WORK`) | `src/pages/index.astro` |
+| Home page | `src/pages/index.astro` |
 | About / biography | `src/pages/about.astro` |
 | Book page (cover image: `src/assets/book-cover.jpg`) | `src/pages/book.astro` |
 | Contact page | `src/pages/contact.astro` |
@@ -76,8 +76,6 @@ unless you know what they do.
    dimensions: 56 x 76 cm
    image: ./windsor-shed.jpg
    imageAlt: A rusting corrugated-iron shed in late-afternoon light
-   credit: Purple Noon Gallery
-   creditUrl: https://purplenoongallery.com.au/artists/greg-hansell/
    featured: true
    order: 5
    ---
@@ -91,8 +89,10 @@ To add a photo to an existing work, upload the image to `src/content/works/`, th
 that work's `.md` file and add an `image: ./your-file.jpg` line.
 
 - `featured: true` shows the work on the home page (up to six, photos only).
-- `credit` / `creditUrl` add a "Photograph courtesy of…" line. Leave them out for your own photos.
-- Works without a photo are listed under "Also in the record" on the Works page.
+- `credit` adds a "Photograph courtesy of…" line. Leave it out for Greg's own photos.
+- Works without a photo are listed by title and details on the Works page, below any photos.
+- Only use photos Greg or the family took. Greg has no ties to galleries or other
+  websites, so don't take pictures from them or link to them.
 - Only `title` is required; leave out any line you don't know rather than guessing.
 - `order` sets its position on the Works page (lower numbers first).
 - To remove a work, open its `.md` file, click the **…** menu → **Delete file**.
@@ -103,7 +103,9 @@ Copy `src/content/exhibitions/_example.md` into a new file in the same folder, f
 `royal-art-society-2025.md`, and fill it in. `kind` is one of `Exhibition`, `Event`,
 `Prize` or `Award`; exhibitions and events are listed together, prizes and awards in a
 second list. Items are newest first by `year`, or by `date` (and optional `endDate`) as
-`YYYY-MM-DD`; items with no year go at the end.
+`YYYY-MM-DD`; items with no year go at the end. For something held every year, such as
+the Windsor exhibition, add `annual: true` and leave out the year and dates: it is listed
+first, marked "Every year".
 
 Files whose names start with `_` (like `_example.md`) are templates and never appear on
 the site.
@@ -135,7 +137,7 @@ npm run preview   # serve the built site
 - Content collections are defined in `src/content.config.ts`.
 - `astro.config.mjs` sets `site` and `base` for GitHub Pages. For a custom domain, set
   `site` to that domain and remove `base`.
-- Artwork photos currently come from Purple Noon Gallery's listings and the book cover
-  from the QAGOMA Store, credited on each page. Replace them with Greg's own photographs
-  when available.
+- There are no artwork photos yet; the only picture is the book cover. Greg has no ties
+  to galleries or other websites, so the only outside link is the QAGOMA Store (for the
+  book). Add Greg's own photographs when available.
 - Deploys via `.github/workflows/deploy.yml` (`withastro/action` + `actions/deploy-pages`).

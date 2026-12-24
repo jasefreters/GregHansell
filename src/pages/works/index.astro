@@ -14,18 +14,21 @@ const unpictured = works.filter((w) => !w.data.image);
       <h1>Works</h1>
       <p class="lede">Landscapes, still lifes and studies of the Hawkesbury, in earth pastel and oil.</p>
     </header>
-    <ArtworkGrid works={pictured} headingLevel="h2" />
+    {pictured.length > 0 && <ArtworkGrid works={pictured} headingLevel="h2" />}
 
     {unpictured.length > 0 && (
-      <section class="other">
-        <h2>Also in the record</h2>
+      <section class="other" class:list={{ 'other--only': pictured.length === 0 }}>
+        {pictured.length > 0 && <h2>Also in the record</h2>}
         <ul>
-          {unpictured.map((w) => (
-            <li>
-              <a href={url(`/works/${w.id}/`)}>{w.data.title}</a>
-              {w.data.year && <span class="meta">, {w.data.year}</span>}
-            </li>
-          ))}
+          {unpictured.map((w) => {
+            const details = [w.data.medium, w.data.dimensions, w.data.year].filter(Boolean).join(', ');
+            return (
+              <li>
+                <a href={url(`/works/${w.id}/`)}>{w.data.title}</a>
+                {details && <span class="meta">{details}</span>}
+              </li>
+            );
+          })}
         </ul>
       </section>
     )}
@@ -36,5 +39,7 @@ const unpictured = works.filter((w) => !w.data.image);
   .other { margin-top: var(--space-7); max-width: var(--measure); }
   .other ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-border); }
   .other li { padding-block: var(--space-2); border-bottom: 1px solid var(--color-border); }
+  .other--only { margin-top: 0; }
+  .other .meta { display: block; margin-bottom: var(--space-1); }
   .other a { display: inline-block; padding-block: var(--space-1); }
 </style>

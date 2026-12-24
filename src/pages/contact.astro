@@ -11,16 +11,6 @@ const hasSocials = SITE.socials.some((s) => s.url);
     <div class="prose">
       <h1>Contact</h1>
 
-      {SITE.gallery.url && (
-        <section>
-          <h2>Available works</h2>
-          <p>
-            Greg's paintings are shown and sold by <a href={SITE.gallery.url}>{SITE.gallery.name}</a>,
-            {SITE.gallery.place}. Contact the gallery about available works and prices.
-          </p>
-        </section>
-      )}
-
       {SITE.email && (
         <section>
           <h2>Exhibitions and other enquiries</h2>
@@ -32,7 +22,7 @@ const hasSocials = SITE.socials.some((s) => s.url);
         <h2>The book</h2>
         <p>
           <a href={url('/book/')}><cite>Greg Hansell: Purity of Australian Light</cite></a> is
-          published by <a href="https://www.beaglepress.com.au/">The Beagle Press</a> and
+          published by The Beagle Press and
           available from booksellers.
         </p>
       </section>

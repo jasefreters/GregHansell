@@ -41,6 +41,8 @@ const exhibitions = defineCollection({
     date: z.coerce.date().optional(),
     endDate: z.coerce.date().optional(),
     link: z.url().optional(),
+    /** true for something Greg does every year; listed first, marked "Every year". */
+    annual: z.boolean().default(false),
   }),
 });
 

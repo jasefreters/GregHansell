@@ -3,7 +3,6 @@ import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Artwork from '../../components/Artwork.astro';
 import { getWorks } from '../../collections';
-import { SITE } from '../../site.config';
 import { url } from '../../utils';
 
 export async function getStaticPaths() {
@@ -56,9 +55,6 @@ const facts = [
         <p class="meta credit">
           Photograph courtesy of {creditUrl ? <a href={creditUrl}>{credit}</a> : credit}.
         </p>
-      )}
-      {SITE.gallery.url && image && (
-        <p class="meta">For available works, contact <a href={SITE.gallery.url}>{SITE.gallery.name}</a>.</p>
       )}
       <nav class="pager" aria-label="More works">
         {prev && <a href={url(`/works/${prev.id}/`)}><span class="meta">Previous</span><span>{prev.data.title}</span></a>}
